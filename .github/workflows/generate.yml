@@ -26,9 +26,10 @@ jobs:
         with:
           submodules: true
 
-      # The repo lock must drive the site build: the container image's
-      # global lutaml misparses the documents' lutaml blocks, the
-      # committed lockfile carries the working set.
+      # The bundle installs fresh from rubygems and drives the site
+      # build: the container image's global lutaml (0.11.8) misparses
+      # the documents' lutaml blocks, the released line (0.11.10+)
+      # does not.
       - name: Prepare bundle
         run: |
           unset BUNDLE_GEMFILE RUBYOPT
