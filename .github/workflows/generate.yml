@@ -26,11 +26,23 @@ jobs:
         with:
           submodules: true
 
+      # The repo lock must drive the site build: the container image's
+      # global lutaml misparses the documents' lutaml blocks, the
+      # committed lockfile carries the working set.
+      - name: Prepare bundle
+        run: |
+          unset BUNDLE_GEMFILE RUBYOPT
+          bundle install
+
       - name: Metanorma generate site
-        uses: actions-mn/build-and-publish@v2
+        run: |
+          unset BUNDLE_GEMFILE RUBYOPT
+          bundle exec metanorma site generate --agree-to-terms
+
+      - name: Upload pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          agree-to-terms: true
+          path: _site
 
   deploy:
     if: ${{ github.ref_name == github.event.repository.default_branch }}
