@@ -86,7 +86,7 @@ GEM
       addressable (~> 2.8)
       base64 (~> 0.3)
     drb (2.2.3)
-    ea (0.6.174)
+    ea (0.6.168)
       benchmark (~> 0.5)
       leptris (~> 1.9)
       liquid (~> 5)
@@ -1357,6 +1357,7 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
+  ea (>= 0.6.168, < 0.6.174)
   metanorma-cli
 
 CHECKSUMS
@@ -1393,7 +1394,7 @@ CHECKSUMS
   domain_name (0.7.20261117) sha256=13f6a6cc6190892a75041b606d90bfb358ecbd869c1099fdd57b83b11d79269e
   down (5.6.3) sha256=f8b348cbc4842bb4eec15c9a74188e2640672bd4520da45738ddf384a23aaf3c
   drb (2.2.3) sha256=0b00d6fdb50995fe4a45dea13663493c841112e4068656854646f418fda13373
-  ea (0.6.174) sha256=108ebb26fc51b1360562a0b79acac5b1f2facd2b4fd1846f002dfc2773e99413
+  ea (0.6.168) sha256=9fc81ed6d619a5457cb45b09b75801d4b4dc47c30347e514eb53eb7a085dd513
   ebnf (2.6.0) sha256=e746a316caa885cc45e243dc33efc194943956760bc9bc13948de1732fbcf63e
   emf (0.2.0) sha256=6b3add05605260d646ec1d732da139eb972016c6fe4547aa60846a2ac2f542fa
   emf (0.2.0-aarch64-linux-gnu) sha256=c94e82c3ded5bc37817ec4cfbbd7237de5a92f47f8e265383b22943dd0f31a47
