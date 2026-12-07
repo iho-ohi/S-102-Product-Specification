@@ -60,18 +60,28 @@ software, even if advised of the possibility of such damage.
       build number in version updatedl imports of S100Base, S100Ci, S100CD made relative
 -->
 
+<!-- Date: 2023-04-12 Eivind Mong
+    Modifications: Updated for S-100 5.2.0.
+      All namespaces now have 5.2 suffix
+	  added S100_FC_attributeVisibility as an enumerate list to the complexType S100_FC_AttributeBinding
+      build number in version updated
+    Build 20231214 (RMM): miscellaneous corrections; namespaces and locations of imported schemas reverted
+      to 5.0 following email discussion with OEMs Dec. 14/15
+
+-->
+
   <!-- Prepared for the International Hydrographic Organisation (IHO).
     Contributors: Holger Bothien (SevenCs/Chartworld); Tom Richardson (UKHO); Sewoong Oh (KRISO);
-    Yong Baek (KHOA); Raphael Malyankar (Jeppesen & C-Map); Raphael Malyankar (Portolan Sciences LLC)
+    Yong Baek (KHOA); Raphael Malyankar (Jeppesen & C-Map); Raphael Malyankar (Portolan Sciences LLC); Eivind Mong (CCG);
   -->
-<xs:schema targetNamespace="http://www.iho.int/S100FC/5.0"
+<xs:schema targetNamespace="http://www.iho.int/S100FC/5.2"
   elementFormDefault="qualified"
-  xmlns:S100FC="http://www.iho.int/S100FC/5.0"
+  xmlns:S100FC="http://www.iho.int/S100FC/5.2"
   xmlns:xs="http://www.w3.org/2001/XMLSchema"
   xmlns:S100Base="http://www.iho.int/S100Base/5.0"
   xmlns:S100CI="http://www.iho.int/S100CI/5.0"
   xmlns:S100CD="http://www.iho.int/S100CD/5.0"
-  version="5.0.0-20220610">
+  version="5.2.0-20231214">
   <xs:import namespace="http://www.iho.int/S100Base/5.0" schemaLocation="S100Base.xsd"/>
   <xs:import namespace="http://www.iho.int/S100CI/5.0" schemaLocation="S100CI.xsd"/>
   <xs:import namespace="http://www.iho.int/S100CD/5.0" schemaLocation="S100CD.xsd"/>
@@ -95,6 +105,16 @@ software, even if advised of the possibility of such damage.
       <xs:enumeration value="curve"/>
       <xs:enumeration value="surface"/>
       <xs:enumeration value="coverage"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- enumeration of attribute visibility -->
+  <xs:simpleType name="S100_FC_AttributeVisibility">
+    <xs:annotation><xs:documentation>An indication of the expected visibility of an attribute in end user systems.</xs:documentation></xs:annotation> 
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="publicVisibility"><xs:annotation><xs:documentation>Attribute visibility is for all uses.</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="protectedVisibility"><xs:annotation><xs:documentation>Attribute visibility is protected in some uses. The details to be defined in the product specification.</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="privateVisibility"><xs:annotation><xs:documentation>Attribute visibility is private and should not be shown outside production environments. The details to be defined in the product specification.</xs:documentation></xs:annotation></xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
 
@@ -152,7 +172,8 @@ software, even if advised of the possibility of such damage.
     <xs:sequence>
       <xs:element name="multiplicity" type="S100Base:S100_Multiplicity" maxOccurs="1" minOccurs="1"/>
       <xs:element name="permittedValues" type="S100FC:ValueList" maxOccurs="1" minOccurs="0"/>
-      <xs:element name="attribute" type="S100FC:Reference" maxOccurs="1" minOccurs="1"/>
+      <xs:element name="attributeVisibility" type="S100FC:S100_FC_AttributeVisibility" maxOccurs="1" minOccurs="0"/>
+      <xs:element name="attribute" type="S100FC:Reference" maxOccurs="1" minOccurs="1"/>  
     </xs:sequence>
     <xs:attribute name="sequential" type="xs:boolean" default="false"><xs:annotation><xs:documentation>Describes if the sequence of the attributes is meaningful or not. Applies only to attributes which may occur more than once.</xs:documentation></xs:annotation></xs:attribute>
   </xs:complexType>
