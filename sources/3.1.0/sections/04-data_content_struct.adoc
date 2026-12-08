@@ -299,8 +299,10 @@ Bathymetric Surface datasets are represented as regular grids. The general struc
 The georeferencing for an {series}-{docnumber} Bathymetric Surface product shall be grid point based, referenced from the southwesternmost grid point. The reference position (grid origin) included in the metadata, precisely the attributes _gridOriginLatitude_ and _gridOriginLongitude_, shall be given in the coordinates used for the grid and shall contain sufficient digits of precision to locate the grid with accuracy no worse than a decimetre on the surface of the ellipsoid of rotation of the chosen horizontal datum.
 
 [[fig-s102-cell-area-and-Bbox]]
-.{series}-{docnumber} grid structure. Grid origin is the lower left grid point. Grid cells are centered around grid points. Bounding box is coincident with the outermost grid cell boundaries.
+.{series}-{docnumber}  Conceptual Grid Geometry (Left) and Corresponding Unpadded HDF5 Values Array (Right) for _dataOffsetCode_ = 5 (Barycenter).
 image::../images/figure-s102-cell-area-and-Bbox.png["{series}-{docnumber} grid components"]
+
+As shown in <<[[fig-s102-cell-area-and-Bbox]]>> the grid origin is the lower-left grid point. Grid points form the cell corners, and data points are positioned at cell barycenters. Bounding box is coincident with the outermost grid cell boundaries.
 
 ==== Regular grid
 
