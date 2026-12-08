@@ -228,7 +228,7 @@ The attribute _low_ shall be the minimum coordinate values for each coordinate a
 [level=7]
 ===== high
 
-The attribute _high_ shall be the maximum coordinate values for each coordinate axis among all grid cells within the envelope. For this specification the value is the northeasternmost grid point coordinate plus half of the grid spacing for each coordinate axis.
+The attribute _high_ shall be the maximum coordinate values for each coordinate axis among all grid cells within the envelope. For this specification the value is the northeasternmost grid point coordinate.
 
 [level=6]
 ===== CV_GridCoordinate
