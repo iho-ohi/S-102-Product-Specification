@@ -822,7 +822,7 @@ If the _uncertainty_ for each grid cell is equal, it is not necessary to store i
 
 If the _uncertainty_ is not the same for each grid cell, it must be stored at each cell in the grid. For unknown or unused uncertainty data, it must be filled with the _fillValue_ specified in the Group_F feature information dataset.
 
-The grid cell values are stored in two-dimensional arrays with a prescribed number of columns (_numCOL_) and rows (_numROW_). This grid is defined as a regular grid (_dataCodingFormat_ = 2); therefore, the _depth_ and _uncertainty_ values will be for each cell in the grid. The data type of the array values is a compound with one or two members.
+The grid cell values are stored in two-dimensional arrays with a prescribed number of columns (_numCOLS_) and rows (_numROWS_). This grid is defined as a regular grid (_dataCodingFormat_ = 2); therefore, the _depth_ and _uncertainty_ values will be for each cell in the grid. The data type of the array values is a compound with one or two members.
 
 [[root-QualityOfBathymetryCoverage]]
 ==== Root QualityOfBathymetryCoverage
