@@ -302,7 +302,7 @@ The georeferencing for an {series}-{docnumber} Bathymetric Surface product shall
 .{series}-{docnumber}  Conceptual Grid Geometry (Left) and Corresponding Unpadded HDF5 Values Array (Right) for _dataOffsetCode_ = 5 (Barycenter).
 image::../images/figure-s102-cell-area-and-Bbox.png["{series}-{docnumber} grid components"]
 
-As shown in <<[[fig-s102-cell-area-and-Bbox]]>> the grid origin is the lower-left grid point. Grid points form the cell corners, and data points are positioned at cell barycenters. Bounding box is coincident with the outermost grid cell boundaries.
+As shown in <<fig-s102-cell-area-and-Bbox>> the grid origin is the lower-left grid point. Grid points form the cell corners, and data points are positioned at cell barycenters. Bounding box is coincident with the outermost grid cell boundaries.
 
 ==== Regular grid
 
