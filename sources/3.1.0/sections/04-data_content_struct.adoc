@@ -56,44 +56,44 @@ image::../images/figure-implementation-of-classes.png[UML diagram depicting the 
 [level=7]
 ===== BathymetryCoverage semantics
 
-The class *BathymetryCoverage* has the attributes _minimumDepth_, _maximumDepth_, _minimumUncertainty_, and _maximumUncertainty_ which bound the depth attribute and the uncertainty attribute from the *S102_BathymetryValues* record. *BathymetryCoverage* additionally contains the inherited attributes _origin_, _offsetVectors_, _dimension_, _axisName_, _extent_, _sequenceRule_, and _startSequence_ from *S100_IF_Grid* and *CV_Grid*.
+The class *BathymetryCoverage* has the attributes `minimumDepth`, `maximumDepth`, `minimumUncertainty`, and `maximumUncertainty` which bound the depth attribute and the uncertainty attribute from the *S102_BathymetryValues* record. *BathymetryCoverage* additionally contains the inherited attributes _origin_, _offsetVectors_, `dimension`, _axisName_, _extent_, _sequenceRule_, and _startSequence_ from *S100_IF_Grid* and *CV_Grid*.
 
 The origin is a position in a specified coordinate reference system, and a set of offset vectors specify the direction and distance between the grid lines. It also contains the additional geometric characteristics of a rectified grid.
 
 [level=7]
 ===== minimumDepth
 
-The attribute _minimumDepth_ has the value type _Real_ and describes the lower bound of the depth estimate for all the _depth_ values in *S102_BathymetryValues* record. This attribute is required. There is no default.
+The attribute `minimumDepth` has the value type _Real_ and describes the lower bound of the depth estimate for all the `depth` values in *S102_BathymetryValues* record. This attribute is required. There is no default.
 
 [level=7]
 ===== maximumDepth
 
-The attribute _maximumDepth_ has the value type _Real_ and describes the upper bound of the depth estimate for all the _depth_ values in *S102_BathymetryValues* record. This attribute is required. There is no default.
+The attribute `maximumDepth` has the value type _Real_ and describes the upper bound of the depth estimate for all the `depth` values in *S102_BathymetryValues* record. This attribute is required. There is no default.
 
 [level=7]
 ===== minimumUncertainty
 
-The attribute _minimumUncertainty_ has the value type _Real_ and describes the lower bound of the uncertainty of the depth estimate for all the _depth_ values in *S102_BathymetryValues* record. If all uncertainty values are populated with the fill value (i.e., if no actual uncertainties exist in the data), this attribute shall be populated with the fill value. This attribute is required. There is no default.
+The attribute `minimumUncertainty` has the value type _Real_ and describes the lower bound of the uncertainty of the depth estimate for all the `depth` values in *S102_BathymetryValues* record. If all uncertainty values are populated with the fill value (i.e., if no actual uncertainties exist in the data), this attribute shall be populated with the fill value. This attribute is required. There is no default.
 
 [level=7]
 ===== maximumUncertainty
 
-The attribute _maximumUncertainty_ has the value type _Real_ and describes the upper bound of the uncertainty of the depth estimate for all the _depth_ values in *S102_BathymetryValues* record. If all uncertainty values are populated with the fill value (i.e., if no actual uncertainties exist in the data), this attribute shall be populated with the fill value. This attribute is required. There is no default.
+The attribute `maximumUncertainty` has the value type _Real_ and describes the upper bound of the uncertainty of the depth estimate for all the `depth` values in *S102_BathymetryValues* record. If all uncertainty values are populated with the fill value (i.e., if no actual uncertainties exist in the data), this attribute shall be populated with the fill value. This attribute is required. There is no default.
 
 [level=7]
 ===== origin
 
-The attribute _origin_ has the value class _DirectPosition_ which is a position that shall locate the origin of the rectified grid in the coordinate reference system. This attribute is required. There is no default. In the encoding this is split into properties gridOriginLatitude and gridOriginLongitude.
+The attribute _origin_ has the value class _DirectPosition_ which is a position that shall locate the origin of the rectified grid in the coordinate reference system. This attribute is required. There is no default. In the encoding this is split into properties `gridOriginLatitude` and `gridOriginLongitude`.
 
 [level=7]
 ===== offsetVectors
 
-The attribute _offsetVectors_ has the value class _Sequence<Vector>_ that shall be a sequence of offset vector elements that determine the grid spacing in each direction. The data type Vector is specified in <<iso-19103>>. This attribute is required. There is no default. The HDF5 encoding implements and simplifies _offsetVectors_ in the form of two HDF5 attributes: gridSpacingLatitudinal and gridSpacingLongitudinal.
+The attribute _offsetVectors_ has the value class _Sequence<Vector>_ that shall be a sequence of offset vector elements that determine the grid spacing in each direction. The data type Vector is specified in <<iso-19103>>. This attribute is required. There is no default. The HDF5 encoding implements and simplifies _offsetVectors_ in the form of two HDF5 attributes: `gridSpacingLatitudinal` and `gridSpacingLongitudinal`.
 
 [level=7]
 ===== dimension
 
-The attribute _dimension_ has the value class Integer that shall identify the dimensionality of the grid. The value of the grid dimension in this product specification is 2. This value is [underline]#fixed# in this Product Specification.
+The attribute `dimension` has the value class Integer that shall identify the dimensionality of the grid. The value of the grid dimension in this product specification is 2. This value is [underline]#fixed# in this Product Specification.
 
 [level=7]
 [[axisNames_BathymetryCoverage]]
@@ -123,16 +123,16 @@ The attribute _startSequence_ has the value class *CV_GridCoordinate* that shall
 [level=7]
 ===== S102_BathymetryValues semantics
 
-The class *S102_BathymetryValues* is related to *BathymetryCoverage* by a composition relationship in which an ordered sequence of _depth_ values provide data values for each grid cell. The class *S102_BathymetryValues* inherits from S100_IF_Grid.
+The class *S102_BathymetryValues* is related to *BathymetryCoverage* by a composition relationship in which an ordered sequence of `depth` values provide data values for each grid cell. The class *S102_BathymetryValues* inherits from S100_IF_Grid.
 
 [level=7]
 ===== values
 
 The attribute _values_ has the value type *_S102_BathymetryValueRecord_*, which is a sequence of value items that shall assign values to the grid points. There are two attributes in the bathymetry value record in the *S102_BathymetryValues* class:
 
-* _depth_ 
+* `depth` 
 
-* (optional) _uncertainty_ 
+* (optional) `uncertainty` 
 
 [level=6]
 ===== QualityOfBathymetryCoverage
@@ -140,24 +140,24 @@ The attribute _values_ has the value type *_S102_BathymetryValueRecord_*, which 
 [level=7]
 ===== QualityOfBathymetryCoverage semantics
 
-The class *QualityOfBathymetryCoverage* contains the inherited attributes _origin_, _offsetVectors_, _dimension_, _axisName_, _extent_, _sequenceRule_, and _startSequence_ from *S100_IF_Grid* and *CV_Grid*.
+The class *QualityOfBathymetryCoverage* contains the inherited attributes _origin_, _offsetVectors_, `dimension`, _axisName_, _extent_, _sequenceRule_, and _startSequence_ from *S100_IF_Grid* and *CV_Grid*.
 
 The origin is a position in a specified coordinate reference system, and a set of offset vectors specify the direction and distance between the grid lines. It also contains the additional geometric characteristics of a rectified grid.
 
 [level=7]
 ===== origin
 
-The attribute _origin_ has the value class _DirectPosition_ which is a position that shall locate the origin of the rectified grid in the coordinate reference system. This attribute is required. There is no default. In the encoding this is split into properties gridOriginLatitude and gridOriginLongitude.
+The attribute _origin_ has the value class _DirectPosition_ which is a position that shall locate the origin of the rectified grid in the coordinate reference system. This attribute is required. There is no default. In the encoding this is split into properties `gridOriginLatitude` and `gridOriginLongitude`.
 
 [level=7]
 ===== offsetVectors
 
-The attribute _offsetVectors_ has the value class _Sequence<Vector>_ that shall be a sequence of offset vector elements that determine the grid spacing in each direction. The data type Vector is specified in <<iso-19103>>. This attribute is required. There is no default. The HDF5 encoding implements and simplifies _offsetVectors_ in the form of two HDF5 attributes: gridSpacingLatitudinal and gridSpacingLongitudinal.
+The attribute _offsetVectors_ has the value class _Sequence<Vector>_ that shall be a sequence of offset vector elements that determine the grid spacing in each direction. The data type Vector is specified in <<iso-19103>>. This attribute is required. There is no default. The HDF5 encoding implements and simplifies _offsetVectors_ in the form of two HDF5 attributes: `gridSpacingLatitudinal` and `gridSpacingLongitudinal`.
 
 [level=7]
 ===== dimension
 
-The attribute _dimension_ has the value class Integer that shall identify the dimensionality of the grid. The value of the grid dimension in this product specification is 2. This value is [underline]#fixed# in this Product Specification and does not need to be encoded.
+The attribute `dimension` has the value class Integer that shall identify the dimensionality of the grid. The value of the grid dimension in this product specification is 2. This value is [underline]#fixed# in this Product Specification and does not need to be encoded.
 
 [level=7]
 [[axisNames_QualityOfBathymetryCoverage]]
@@ -186,12 +186,12 @@ The attribute _startSequence_ has the value class *CV_GridCoordinate* that shall
 [level=7]
 ===== S102_QualityValues semantics
 
-The class *S102_QualityValues* is related to *QualityOfBathymetryCoverage* by a composition relationship in which an ordered sequence of _featureAttributeTableKey_ values provide for each cell references to metadata. The class *S102_QualityValues* inherits from S100_IF_Grid.
+The class *S102_QualityValues* is related to *QualityOfBathymetryCoverage* by a composition relationship in which an ordered sequence of `featureAttributeTableKey` values provide for each cell references to metadata. The class *S102_QualityValues* inherits from S100_IF_Grid.
 
 [level=7]
 ===== values
 
-The attribute _values_ has the value type *_S102_QualityValueRecord_* which is a sequence of value items that shall assign values to the grid points. There is one attribute in the quality value record, _featureAttributeTableKey_, in the *S102_QualityValues* class.
+The attribute _values_ has the value type *_S102_QualityValueRecord_* which is a sequence of value items that shall assign values to the grid points. There is one attribute in the quality value record, `featureAttributeTableKey`, in the *S102_QualityValues* class.
 
 
 [level=6]
@@ -210,7 +210,7 @@ The attribute _coordinate_ is a sequence of Numbers that hold the coordinate of 
 [level=7]
 ===== dimension
 
-The attribute _dimension_ is a derived attribute that describes the number of coordinate axes.
+The attribute `dimension` is a derived attribute that describes the number of coordinate axes.
 
 [level=6]
 ===== CV_GridEnvelope
@@ -220,15 +220,17 @@ The attribute _dimension_ is a derived attribute that describes the number of co
 
 The class *CV_GridEnvelope* provides the grid coordinate values for the diametrically opposed corners of an envelope that bounds a grid. It has two attributes.
 
+[[subsec-CV_GridEnvelope-low]]
 [level=7]
 ===== low
 
-The attribute _low_ shall be the minimum coordinate values for each coordinate axis among all grid cells within the envelope. For this specification the value is the southwesternmost grid point coordinate minus half of the grid spacing for each coordinate axis.
+The attribute _low_ shall be the minimum coordinate values for each coordinate axis among all grid cells within the envelope. For this specification the value is the southwesternmost grid point coordinate (`gridOriginLongitude`, `gridOriginLatitude`).
 
+[[subsec-CV_GridEnvelope-high]]
 [level=7]
 ===== high
 
-The attribute _high_ shall be the maximum coordinate values for each coordinate axis among all grid cells within the envelope. For this specification the value is the northeasternmost grid point coordinate plus half of the grid spacing for each coordinate axis.
+The attribute _high_ shall be the maximum coordinate values for each coordinate axis among all grid cells within the envelope. For this specification the value is the northeasternmost grid point coordinate.
 
 [level=6]
 ===== CV_GridCoordinate
@@ -286,26 +288,29 @@ Meta feature types are allowed in the dataset and are fully defined by their ass
 
 ===== Simple attributes
 
-In {series}-{docnumber}, _depth_ and _uncertainty_ have been registered as simple attributes, type `<real>`; and _featureAttributeTableKey_ has been registered as a simple attribute, type `<integer>`. Simple attributes are defined in <<iho-s100,part=5,clause=5-4.2.3.3>>. 
+In {series}-{docnumber}, `depth` and `uncertainty` have been registered as simple attributes, type `<real>`; and _featureAttributeTableKey_ has been registered as a simple attribute, type `<integer>`. Simple attributes are defined in <<iho-s100,part=5,clause=5-4.2.3.3>>. 
 
 ===== Complex attributes
 In {series}-{docnumber} there are currently no complex attributes defined.
 
 === Dataset types
 
+[[subsec-Dataset_types-introduction]]
 ==== Introduction
 Bathymetric Surface datasets are represented as regular grids. The general structure for a regular grid is defined in <<iho-s100,part=8>>. Each sample in a grid represents the value in the grid cell area.
 
-The georeferencing for an {series}-{docnumber} Bathymetric Surface product shall be grid point based, referenced from the southwesternmost grid point. The reference position (grid origin) included in the metadata, precisely the attributes _gridOriginLatitude_ and _gridOriginLongitude_, shall be given in the coordinates used for the grid and shall contain sufficient digits of precision to locate the grid with accuracy no worse than a decimetre on the surface of the ellipsoid of rotation of the chosen horizontal datum.
+The georeferencing for an {series}-{docnumber} Bathymetric Surface product shall be grid point based, referenced from the southwesternmost grid point. The reference position (grid origin) included in the metadata, precisely the attributes `gridOriginLatitude` and `gridOriginLongitude`, shall be given in the coordinates used for the grid and shall contain sufficient digits of precision to locate the grid with accuracy no worse than a decimetre on the surface of the ellipsoid of rotation of the chosen horizontal datum.
 
 [[fig-s102-cell-area-and-Bbox]]
-.{series}-{docnumber} grid structure. Grid origin is the lower left grid point. Grid cells are centered around grid points. Bounding box is coincident with the outermost grid cell boundaries.
+.{series}-{docnumber}  Conceptual Grid Geometry (Left) and Corresponding Unpadded HDF5 Values Array (Right) for _dataOffsetCode_ = 5 (Barycenter).
 image::../images/figure-s102-cell-area-and-Bbox.png["{series}-{docnumber} grid components"]
+
+As shown in <<fig-s102-cell-area-and-Bbox>> the grid origin is the lower-left grid point. Grid points form the cell corners, and data points are positioned at cell barycenters. Bounding box is coincident with the outermost grid cell boundaries.
 
 ==== Regular grid
 
 ===== {series}-{docnumber} coverages
-The *BathymetryCoverage* contains _depth_ and, optionally, _uncertainty_. The general structure of each is defined in <<iho-s100,part=8>> as a georectified grid. Similarly, the *QualityOfBathymetryCoverage* contains _featureAttributeTableKey_.
+The *BathymetryCoverage* contains `depth` and, optionally, `uncertainty`. The general structure of each is defined in <<iho-s100,part=8>> as a georectified grid. Similarly, the *QualityOfBathymetryCoverage* contains `featureAttributeTableKey`.
 
 The grid properties of origin and spacing are defined by attributes in the *BathymetryCoverage.nn* and *QualityOfBathymetryCoverage.01* Feature Instance Groups. Each grid is a two-dimensional matrix organized in row major order and starting from the southwesternmost grid point. Thus, for each grid, the first sample is the point at the southwest corner of the grid with location specified by the georeferencing parameters, the second is one grid resolution unit to the east of that position and at the same northing or latitude, and the third is two grid resolution units to the east and at the same northing or latitude. For stem:[C] columns in the grid, the stem:[(C+1)]^th^ sample in the grid is located one grid resolution unit to the north but on the same easting or longitude as the first sample in the grid.
 
@@ -313,7 +318,7 @@ The grid properties of origin and spacing are defined by attributes in the *Bath
 .{series}-{docnumber} Grid point location
 image::../images/figure-s102-grid-node.location.png[A matrix with 5 rows and 6 columns of cells. The overall matrix is labeled _X rows x C columns_. The leftmost element of the second lowest row is highlighted and labeled _C + 1_. The origin is shown at the bottom left and extends rightward.]
 
-For *BathymetryCoverage.nn*, _depth_ and optional _uncertainty_, are stored in the same grid as members of a data compound. The units of the depth values are in metres. The vertical distance is from a given water level to the bottom. Drying heights (drying soundings) are indicated by a negative depth value. For *QualityOfBathymetryCoverage.01*, only _featureAttributeTableKey_ is stored in the grid.
+For *BathymetryCoverage.nn*, `depth` and optional `uncertainty`, are stored in the same grid as members of a data compound. The units of the depth values are in metres. The vertical distance is from a given water level to the bottom. Drying heights (drying soundings) are indicated by a negative depth value. For *QualityOfBathymetryCoverage.01*, only `featureAttributeTableKey` is stored in the grid.
 
 The unknown state for depth is defined to be 1,000,000.0 (1.0e6).
 
@@ -321,9 +326,9 @@ The uncertainty values are expressed as positive quantities at each grid cell. A
 
 The undetermined state for uncertainty is defined to be 1,000,000.0 (1.0e6).
 
-The _featureAttributeTableKey_ values in *QualityOfBathymetryCoverage.01* are expressed as unsigned 32-bit integer at each grid cell. Each value corresponds to the identifier for a metadata record in a *featureAttributeTable* <<root-QualityOfBathymetryCoverage>>. 
+The `featureAttributeTableKey` values in *QualityOfBathymetryCoverage.01* are expressed as unsigned 32-bit integer at each grid cell. Each value corresponds to the identifier for a metadata record in a *featureAttributeTable* <<root-QualityOfBathymetryCoverage>>. 
 
-The fill value for _featureAttributeTableKey_ is defined to be 0.
+The fill value for `featureAttributeTableKey` is defined to be 0.
 
 ===== Extensions
 In {series}-{docnumber} there are currently no extensions defined.
