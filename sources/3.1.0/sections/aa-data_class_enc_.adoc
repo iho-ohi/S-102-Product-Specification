@@ -7,8 +7,10 @@
 [appendix]
 == Data Classification and Encoding Guide
 
+[[annex-DCEG-Features]]
 === Features
 
+[[annex-DCEG-Features-BathymetryCoverage]]
 ==== BathymetryCoverage
 
 .BathymetryCoverage feature parameters
@@ -35,6 +37,7 @@ h|Attribute h|Allowable Encoding Value h|Type h|Multiplicity
 |0..1
 |===
 
+[[annex-DCEG-Features-QualityOfBathymetryCoverage]]
 ==== QualityOfBathymetryCoverage
 
 .QualityOfBathymetryCoverage feature parameters
@@ -55,8 +58,10 @@ h|Attribute h|Constraint h|Type h|Multiplicity
 |1
 |===
 
+[[annex-DCEG-Features_Attributes]]
 === Feature Attributes
 
+[[annex-DCEG-Features_Attributes-BathymetryCoverage]]
 ==== BathymetryCoverage
 
 .BathymetryCoverage feature attribute parameters
@@ -86,6 +91,7 @@ h|Attribute h|Constraint h|Type h|Multiplicity
 
 |===
 
+[[annex-DCEG-Features_Attributes-QualityOfBathymetryCoverage]]
 ==== QualityOfBathymetryCoverage
 
 .QualityOfBathymetryCoverage feature attribute parameters
@@ -97,7 +103,9 @@ h|Attribute h|Constraint h|Type h|Multiplicity
 |Remarks:
 |===
 
+[[annex-DCEG-Root_Group]]
 === Root Group
+[[annex-DCEG-Root_Group-Vertical_Datum]]
 ==== Attribute - Vertical datum (verticalDatum)
 {series}-{docnumber} authorises the use of various vertical datums from the IHO Registry. However, the selection of a specific vertical datum depends on the application domain of the {series}-{docnumber} data product being generated. A distinction is made between general IHO applications and Inland ENC applications. The following vertical datums shall be used exclusively within the Inland ENC application domain.
 

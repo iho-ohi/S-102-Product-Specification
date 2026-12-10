@@ -140,8 +140,8 @@ Other revisions and clarifications:
 * Update UML and other diagrams to align with aforementioned changes.
 
 |3.1.0
-|October 2026
-|{series}-{docnumber} PT28
+|December 2026
+|{series}-{docnumber} PT28 & PT29
 |Major changes:
 
 * Fixed several typos and formatting issues
@@ -167,4 +167,5 @@ Other revisions and clarifications:
 * <<subsec-s100_datasetdiscoverymetadata>> defines "editionNumber" as positiveInteger
 * <<subsec-s100_datacoverage>> defines "optimumDisplayScale", "maximumDisplayScale" & "minimumDisplayScale" as mandatory
 * Corrected the definition of the S-102 Grid: <<subsec-BathymetryCoverage-feature-instance>>, <<subsec-BathymetryCoverage-feature-instance-group-values-dataset>>, <<subsec-Dataset_types-introduction>>, <<subsec-CV_GridEnvelope-low>>, <<subsec-CV_GridEnvelope-high>>, <<subsec-dataset-size>>
+* Vertical datums for use on inland waterways have been added: <<tab-root-group-attributes>>, <<annex-DCEG-Root_Group-Vertical_Datum>>
 |===
