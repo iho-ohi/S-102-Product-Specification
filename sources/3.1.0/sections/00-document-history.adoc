@@ -166,5 +166,5 @@ Other revisions and clarifications:
 * <<subsec-s100_exchangecatalogue>> defines "S100_ProductSpecification" as mandatory
 * <<subsec-s100_datasetdiscoverymetadata>> defines "editionNumber" as positiveInteger
 * <<subsec-s100_datacoverage>> defines "optimumDisplayScale", "maximumDisplayScale" & "minimumDisplayScale" as mandatory
-* Corrected the definition of the S-102 Grid: <<subsec-BathymetryCoverage-feature-instance>>, <<subsec-BathymetryCoverage-feature-instance-group-values-dataset>>, <<subsec-Dataset_types-introduction>>, <<subsec-CV_GridEnvelope-low>>, <<subsec-CV_GridEnvelope-high>>
+* Corrected the definition of the S-102 Grid: <<subsec-BathymetryCoverage-feature-instance>>, <<subsec-BathymetryCoverage-feature-instance-group-values-dataset>>, <<subsec-Dataset_types-introduction>>, <<subsec-CV_GridEnvelope-low>>, <<subsec-CV_GridEnvelope-high>>, <<subsec-dataset-size>>
 |===
