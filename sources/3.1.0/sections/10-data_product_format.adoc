@@ -741,7 +741,7 @@ The _gridOriginLongitude_, _gridOriginLatitude_, _gridSpacingLongitudinal_, and 
 
 In accordance with <<iho-s100,part=10c,table=10c-12>>, _numPointsLongitudinal_ and _numPointsLatitudinal_ represent the number of structural grid points along the longitudinal (X) and latitudinal (Y) axes, respectively.
 
-[Note]
+[NOTE]
 ====
 Because {series}-{docnumber} mandates that data points are located at cell centres (_dataOffsetCode_ = 5), the dimensions of the HDF5 _values_ array (_numCOLS_ and _numROWS_ as described in <<iho-s100,part=10c>>) must be adjusted down by 1 relative to _numPointsLongitudinal_ and _numPointsLatitudinal_ (i.e., _numPointsLongitudinal_ − 1 by _numPointsLatitudinal_ − 1) in order to avoid overrunning the last row and column of the grid extent. Refer to <<fig-s102-cell-area-and-Bbox>> and <<subsec-BathymetryCoverage-feature-instance-group-values-dataset>>.
 ====
@@ -751,7 +751,10 @@ The {series}-{docnumber} uses the "Overriding of Attributes" concept of the <<ih
 [[mvdvdr]]
 If multiple vertical datums are present in the product, a separate feature instance group must be created for each vertical datum. These feature instance groups must use the additional attribute _verticalDatum_ (on the feature instance group).
 
-_Note: At present, this Product Specification does not allow values other than *1: s100VerticalDatum* for *verticalDatumReference*. However, if future changes allow the value of *2: EPSG* (and if the value at the feature instance group differs from what is contained in the Root Group), then this value would become mandatory._
+[NOTE]
+====
+At present, this Product Specification does not allow values other than *1: s100VerticalDatum* for *verticalDatumReference*. However, if future changes allow the value of *2: EPSG* (and if the value at the feature instance group differs from what is contained in the Root Group), then this value would become mandatory.
+====
 
 [[para-domain-extent-polygon]]
 According to S-100, either the BoundingBox at the Feature Instance Group or the _domainExtent.polygon_ must be specified. If _domainExtent.polygon_ is specified, the BoundingBox is not specified in this case. The grid cells that do not belong to the area of the respective vertical datum should be assigned the fill value. If more than one _domainExtent.polygon_ is used, those of different feature instance groups should not overlap. At positions where the polygons of different Feature Instance groups touch, the edges should be identical. The _domainExtent.polygon_ does not have to follow grid cell boundaries but is an independent vector geometry based on the _SoundingDatum_ surface from S-101. The _domainExtent.polygon_ only supports a simple polygon geometry in accordance with <<iho-s100,part=10c,table=11>>. The mapping of multi-polygons and inner rings is not possible.
