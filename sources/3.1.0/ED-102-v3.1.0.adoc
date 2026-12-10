@@ -4,7 +4,7 @@
 :doctype: standard
 :edition: 3.1.0 ED
 :language: en
-:published-date: 2026-10
+:published-date: 2026-12
 :copyright-year: 2026
 :committee: hssc
 :workgroup: S-100WG
