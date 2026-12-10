@@ -740,7 +740,11 @@ Mandatory if this value were to differ from what is contained in the Root Group 
 The _gridOriginLongitude_, _gridOriginLatitude_, _gridSpacingLongitudinal_, and _gridSpacingLatitudinal_ attributes should be in the same geographic units as the bounding box. Note that this practice deviates from S-100 where it indicates that this value should be in Arc Degrees.
 
 In accordance with <<iho-s100,part=10c,table=10c-12>>, _numPointsLongitudinal_ and _numPointsLatitudinal_ represent the number of structural grid points along the longitudinal (X) and latitudinal (Y) axes, respectively.
-_Note: Because {series}-{docnumber} mandates that data points are located at cell centres (_dataOffsetCode_ = 5), the dimensions of the HDF5 _values_ array (_numCOLS_ and _numROWS_ as described in <<iho-s100,part=10c>>) must be adjusted down by 1 relative to _numPointsLongitudinal_ and _numPointsLatitudinal_ (i.e., _numPointsLongitudinal_ − 1 by _numPointsLatitudinal_ − 1) in order to avoid overrunning the last row and column of the grid extent. Refer to <<fig-s102-cell-area-and-Bbox>> and <<subsec-BathymetryCoverage-feature-instance-group-values-dataset>>.
+
+[Note]
+====
+Because {series}-{docnumber} mandates that data points are located at cell centres (_dataOffsetCode_ = 5), the dimensions of the HDF5 _values_ array (_numCOLS_ and _numROWS_ as described in <<iho-s100,part=10c>>) must be adjusted down by 1 relative to _numPointsLongitudinal_ and _numPointsLatitudinal_ (i.e., _numPointsLongitudinal_ − 1 by _numPointsLatitudinal_ − 1) in order to avoid overrunning the last row and column of the grid extent. Refer to <<fig-s102-cell-area-and-Bbox>> and <<subsec-BathymetryCoverage-feature-instance-group-values-dataset>>.
+====
 
 The {series}-{docnumber} uses the "Overriding of Attributes" concept of the <<iho-s100,part=10c,clause=9.7.1>>. This usage allows the feature instance group to overwrite the attributes of a higher group, in this case the _verticalDatum_. The default vertical datum is specified in the root group (see <<tab-root-group-attributes>>). The feature instance group for this default vertical datum must not use the additional attributes _verticalDatum_ and _verticalDatumReference_ (on the feature instance group).
 
