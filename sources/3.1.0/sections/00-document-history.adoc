@@ -168,4 +168,5 @@ Other revisions and clarifications:
 * <<subsec-s100_datacoverage>> defines "optimumDisplayScale", "maximumDisplayScale" & "minimumDisplayScale" as mandatory
 * Corrected the definition of the S-102 Grid: <<subsec-BathymetryCoverage-feature-instance>>, <<subsec-BathymetryCoverage-feature-instance-group-values-dataset>>, <<subsec-Dataset_types-introduction>>, <<subsec-CV_GridEnvelope-low>>, <<subsec-CV_GridEnvelope-high>>, <<subsec-dataset-size>>
 * Vertical datums for use on inland waterways have been added: <<tab-root-group-attributes>>, <<annex-DCEG-Root_Group-Vertical_Datum>>
+* The definition of ‘sizeOfFeaturesDetected’ within S-102 was clarified: <<qualityAndSourceMetadata>>
 |===
