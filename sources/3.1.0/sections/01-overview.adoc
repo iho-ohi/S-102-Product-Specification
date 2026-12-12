@@ -269,7 +269,7 @@ This information uniquely identifies this Product Specification and provides inf
 *Title*:: Bathymetric Surface Product Specification
 *S-100 Version*:: {s100editionreference}
 *{series}-{docnumber} Version*:: {edition}
-*Date*:: July 2025
+*Date*:: {published-date}
 
 *Language*:: English
 *Classification*:: Unclassified

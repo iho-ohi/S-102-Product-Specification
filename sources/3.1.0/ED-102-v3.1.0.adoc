@@ -4,8 +4,8 @@
 :doctype: standard
 :edition: 3.1.0 ED
 :language: en
-:published-date: 2026-12
 :copyright-year: 2026
+:published-date: {copyright-year}-12-11
 :committee: hssc
 :workgroup: S-100WG
 :toclevels: 3
